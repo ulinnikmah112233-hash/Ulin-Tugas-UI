@@ -15,8 +15,10 @@ $title = "SELAMAT DATANG DI WEBSITE DASAR";
         </h1>
 
         <p class="text-danger-emphasis fs-5 mb-0">
-            Sistem Informasi Mahasiswa Universitas Islam Madura
-        </p>
+    Program Studi Teknik Informatika
+    <br>
+    Universitas Islam Madura
+</p>
     </div>
 
 </section>
