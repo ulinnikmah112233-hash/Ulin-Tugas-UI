@@ -137,10 +137,9 @@ $title = "SELAMAT DATANG DI WEBSITE DASAR";
                                 </a>
 
                                 <!-- TOMBOL HAPUS -->
-                                <a href="pages/hapus.php?id=<?= $id; ?>"
-                                   class="btn btn-secondary btn-sm rounded-3 px-3"
-                                   onclick="return confirm('Yakin ingin menghapus data ini?')">
-                                    Hapus
+                                <a href="/Ulin-Tugas-UI/pages/hapus.php?id=<?= $id; ?>"
+                                     class="btn btn-secondary btn-sm rounded-3 px-3">
+                                     Hapus
                                 </a>
 
                             </div>
