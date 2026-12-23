@@ -40,24 +40,71 @@ $title = "SELAMAT DATANG DI WEBSITE DASAR";
 
     </div>
 
-    <?php
-    // Mengambil data mahasiswa dan nama program studi
-    $query = mysqli_query($koneksi, "
-        SELECT
-            mahasiswa.id,
-            mahasiswa.nama,
-            mahasiswa.alamat,
-            mahasiswa.id_prodi,
-            program_studi.nama_prodi
-        FROM mahasiswa
-        LEFT JOIN program_studi
-        ON mahasiswa.id_prodi = program_studi.id_prodi
-    ");
+    
+<!-- FORM PENCARIAN MAHASISWA -->
+<form method="GET" action="index.php" class="mb-4">
 
-    if (!$query) {
-        die("Query database gagal: " . mysqli_error($koneksi));
-    }
-    ?>
+    <input type="hidden" name="page" value="home">
+
+    <div class="input-group">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control border-danger-subtle"
+            placeholder="Cari nama mahasiswa..."
+            value="<?= htmlspecialchars($_GET['search'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+        >
+
+        <button type="submit" class="btn btn-danger">
+            🔍 Cari
+        </button>
+
+        <a href="index.php?page=home"
+           class="btn btn-outline-secondary">
+            Reset
+        </a>
+
+    </div>
+
+</form>
+
+    
+<?php
+// Mengambil kata pencarian
+$search = trim($_GET['search'] ?? '');
+
+// Mengambil data mahasiswa berdasarkan pencarian
+$sql = "
+    SELECT
+        mahasiswa.id,
+        mahasiswa.nama,
+        mahasiswa.alamat,
+        mahasiswa.id_prodi,
+        program_studi.nama_prodi
+    FROM mahasiswa
+    LEFT JOIN program_studi
+    ON mahasiswa.id_prodi = program_studi.id_prodi
+    WHERE mahasiswa.nama LIKE ?
+    ORDER BY mahasiswa.id ASC
+";
+
+$stmt = mysqli_prepare($koneksi, $sql);
+
+// Memeriksa apakah query berhasil disiapkan
+if (!$stmt) {
+    die("Query database gagal: " . mysqli_error($koneksi));
+}
+
+// Menjalankan pencarian
+$kata_pencarian = "%" . $search . "%";
+
+mysqli_stmt_bind_param($stmt, "s", $kata_pencarian);
+mysqli_stmt_execute($stmt);
+
+$query = mysqli_stmt_get_result($stmt);
+?>
+
 
     <!-- TABEL RESPONSIF -->
     <div class="table-responsive rounded-3 border border-danger-subtle">
@@ -88,10 +135,21 @@ $title = "SELAMAT DATANG DI WEBSITE DASAR";
 
                 <?php
                 $nomor = 1;
+                ?>
+                <?php if (mysqli_num_rows($query) === 0) : ?>
+                    <tr>
+                        <td colspan="4" class="text-center text-danger py-3">
+                            Data mahasiswa tidak ditemukan.
+                </td>
+                    </tr>
 
-                while ($row = mysqli_fetch_assoc($query)) {
+                <?php endif; ?>
+
+                <?php while ($row = mysqli_fetch_assoc($query)) {
 
                     $id = (int) $row['id'];
+
+                    // lanjutkan kode nama depan dan nama belakang milik ulin
 
                     // Mengambil nama dari kolom nama
                     $nama_lengkap = trim($row['nama'] ?? '');
