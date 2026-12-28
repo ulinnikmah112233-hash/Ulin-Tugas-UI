@@ -15,13 +15,33 @@ if (isset($_POST['simpan'])) {
         FILTER_VALIDATE_INT
     );
 
-    // Memeriksa apakah data sudah diisi
-    if ($nama === '' || $alamat === '' || $id_prodi === false || $id_prodi <= 0) {
+    // Memeriksa kelengkapan dan validitas data
+if ($nama === '') {
 
-        $pesan = "Semua data harus diisi dengan benar.";
-        $jenis_pesan = "danger";
+    $pesan = "Nama mahasiswa wajib diisi.";
+    $jenis_pesan = "danger";
 
-    } else {
+} elseif (strlen($nama) < 3) {
+
+    $pesan = "Nama mahasiswa minimal 3 karakter.";
+    $jenis_pesan = "danger";
+
+} elseif (strlen($nama) > 100) {
+
+    $pesan = "Nama mahasiswa maksimal 100 karakter.";
+    $jenis_pesan = "danger";
+
+} elseif ($alamat === '') {
+
+    $pesan = "Alamat mahasiswa wajib diisi.";
+    $jenis_pesan = "danger";
+
+} elseif ($id_prodi === false || $id_prodi === null || $id_prodi <= 0) {
+
+    $pesan = "Silakan pilih program studi terlebih dahulu.";
+    $jenis_pesan = "danger";
+
+} else {
 
         // Menyimpan data ke tabel mahasiswa
         $query = "INSERT INTO mahasiswa (nama, alamat, id_prodi)
@@ -107,10 +127,19 @@ if (!$query_prodi) {
                             <input
                                 type="text"
                                 name="nama"
+                                id="nama"
                                 class="form-control rounded-3"
                                 placeholder="Masukkan nama mahasiswa"
                                 value="<?= htmlspecialchars($_POST['nama'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                                minlength="3"
+                                maxlength="100"
                                 required>
+
+                            <div class="form-text text-secondary">
+                                Nama harus terdiri dari 3–100 karakter.
+                                <span id="jumlahKarakter">0/100 karakter</span>
+                            </div>
+
                         </div>
 
                         <!-- INPUT ALAMAT -->
@@ -183,3 +212,17 @@ if (!$query_prodi) {
     </div>
 
 </section>
+
+<script>
+    const inputNama = document.getElementById('nama');
+    const jumlahKarakter = document.getElementById('jumlahKarakter');
+
+    function hitungKarakter() {
+        jumlahKarakter.textContent =
+            inputNama.value.length + '/100 karakter';
+    }
+
+    inputNama.addEventListener('input', hitungKarakter);
+
+    hitungKarakter();
+</script>
