@@ -1,4 +1,3 @@
-
 <?php
 /** @var mysqli $koneksi */
 $title = "SELAMAT DATANG DI WEBSITE DASAR";

@@ -30,7 +30,7 @@ $title = "TENTANG KAMI";
 
             <div class="d-flex align-items-center gap-3">
                 <div class="about-icon">
-                    &lt; / &gt;
+                    
                 </div>
                 <h2 class="about-section-title">
                     Tentang Website Web Dasar
@@ -79,7 +79,6 @@ $title = "TENTANG KAMI";
                 </div>
             </article>
         </div>
-        <!-- UNIVERSITAS -->
         <div class="col-12 col-md-6">
 
             <article class="about-info-card h-100">

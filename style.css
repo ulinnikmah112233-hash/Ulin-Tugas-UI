@@ -1,0 +1,145 @@
+/* CSS HALAMAN TENTANG */
+
+body.about-page {
+    --about-pink: #f8d8dd;
+    --about-pink-light: #fff1f3;
+    --about-border: #efd1d7;
+    --about-maroon: #641e2b;
+    --about-text: #68434b;
+    --about-red: #dc3545;
+}
+body.about-page .about-content {
+    width: 100%;
+    color: var(--about-text);
+}
+body.about-page .about-hero {
+    min-height: 270px;
+    padding: 3rem 1.5rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background-color: var(--about-pink);
+
+    border: 1px solid var(--about-border);
+    border-radius: 14px;
+
+    box-shadow: 0 3px 10px rgba(100, 30, 43, 0.06);
+}
+body.about-page .about-hero-heart {
+    color: var(--about-red);
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+body.about-page .about-hero-title {
+    margin: 0 0 0.65rem;
+
+    color: var(--about-maroon);
+
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 750;
+
+    line-height: 1.25;
+}
+body.about-page .about-hero-subtitle {
+    max-width: 760px;
+    margin: 0;
+
+    color: var(--about-text);
+
+    font-size: 1rem;
+    line-height: 1.7;
+}
+body.about-page .about-info-card {
+    padding: 1.5rem;
+
+    background-color: #ffffff;
+
+    border: 1px solid var(--about-border);
+    border-radius: 14px;
+
+    box-shadow: 0 2px 9px rgba(100, 30, 43, 0.045);
+}
+body.about-page .about-icon {
+    width: 44px;
+    height: 44px;
+
+    flex: 0 0 44px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--about-red);
+    background-color: var(--about-pink-light);
+
+    border-radius: 12px;
+
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+body.about-page .about-section-title {
+    margin: 0;
+
+    color: var(--about-maroon);
+
+    font-size: clamp(1.12rem, 2vw, 1.4rem);
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+body.about-page .about-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    padding: 0.4rem 0.8rem;
+
+    color: var(--about-maroon);
+    background-color: var(--about-pink-light);
+
+    border: 1px solid var(--about-border);
+    border-radius: 999px;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+body.about-page .about-text {
+    color: var(--about-text);
+
+    font-size: 1rem;
+    line-height: 1.75;
+}
+body.about-page .about-note {
+    padding: 0.9rem 1rem;
+
+    color: #76545b;
+    background-color: #fffafb;
+
+    border: 1px dashed var(--about-border);
+    border-radius: 10px;
+
+    font-size: 0.93rem;
+    line-height: 1.7;
+}
+@media (max-width: 767.98px) {
+
+    body.about-page .about-hero {
+        min-height: 220px;
+        padding: 2rem 1rem;
+    }
+
+    body.about-page .about-info-card {
+        padding: 1.1rem;
+    }
+
+    body.about-page .about-label {
+        font-size: 0.8rem;
+    }
+
+}
